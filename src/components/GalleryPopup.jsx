@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ArrowLeft, X } from 'lucide-react'
 import { filters } from '../data/site'
+import GalleryMedia from './GalleryMedia'
 
 export default function GalleryPopup({ filter, items, onFilter, onOpen, onBack, escapeEnabled = true }) {
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function GalleryPopup({ filter, items, onFilter, onOpen, onBack, 
             <ArrowLeft size={16} />
             Back
           </button>
-          <p className="text-sm text-[var(--muted)]">{items.length} images</p>
+          <p className="text-sm text-[var(--muted)]">{items.length} frames</p>
           <button
             type="button"
             onClick={onBack}
@@ -55,6 +56,11 @@ export default function GalleryPopup({ filter, items, onFilter, onOpen, onBack, 
         </div>
       </div>
 
+      {items.length === 0 ? (
+        <p className="mx-auto max-w-6xl px-5 py-10 text-sm text-[var(--muted)] md:px-8">
+          Frames for this category will appear here.
+        </p>
+      ) : (
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-6 sm:grid-cols-3 md:grid-cols-4 md:px-8">
         {items.map((item, index) => (
           <button
@@ -63,16 +69,14 @@ export default function GalleryPopup({ filter, items, onFilter, onOpen, onBack, 
             onClick={() => onOpen(index)}
             className="overflow-hidden rounded-2xl"
           >
-            <img
-              src={item.src}
-              alt={item.alt}
-              loading="lazy"
-              decoding="async"
+            <GalleryMedia
+              item={item}
               className="aspect-[4/5] w-full object-cover transition duration-500 hover:scale-[1.03]"
             />
           </button>
         ))}
       </div>
+      )}
     </div>
   )
 }

@@ -73,7 +73,7 @@ const jobs = [
     ['36.jpg', '36.webp'],
     ['40.jpg', '40.webp'],
     ['42.jpg', '42.webp'],
-  ].map(([src, dest]) => () => writeWebp(findFile(preDir, src), path.join(media, 'gallery', 'prewedding', dest), 1400)),
+  ].map(([src, dest]) => () => writeWebp(findFile(preDir, src), path.join(media, 'gallery', 'pre-wedding', dest), 1400)),
 
   ...[
     ['05.JPG', '05.webp'],
@@ -117,7 +117,7 @@ const jobs = [
     ['JAG07804.jpg', 'one.webp'],
     ['JAG07983.jpg', 'bike.webp'],
     ['JAG08256.jpg', 'piano.webp'],
-  ].map(([src, dest]) => () => writeWebp(findFile(bdayDir, src), path.join(media, 'gallery', 'birthday', dest), 1400)),
+  ].map(([src, dest]) => () => writeWebp(findFile(bdayDir, src), path.join(media, 'gallery', 'pre-birthday-shoot', dest), 1400)),
 
   () => writeWebp(findFile(engDir, '01.jpg'), path.join(media, 'albums', 'engagement-spread.webp'), 1600, 78),
   () => writeWebp(findFile(engDir, '04.jpg'), path.join(media, 'albums', 'engagement-layout.webp'), 1600, 78),

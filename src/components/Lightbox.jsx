@@ -57,12 +57,24 @@ export default function Lightbox({ items, index, onClose, onChange, backLabel = 
       >
         <ChevronLeft size={20} />
       </button>
-      <img
-        src={item.src}
-        alt={item.alt}
-        className="max-h-[86vh] max-w-[92vw] rounded-xl object-contain"
-        onClick={(event) => event.stopPropagation()}
-      />
+      {item.type === 'video' ? (
+        <video
+          key={item.src}
+          src={item.src}
+          controls
+          playsInline
+          autoPlay
+          className="max-h-[86vh] max-w-[92vw] rounded-xl"
+          onClick={(event) => event.stopPropagation()}
+        />
+      ) : (
+        <img
+          src={item.src}
+          alt={item.alt}
+          className="max-h-[86vh] max-w-[92vw] rounded-xl object-contain"
+          onClick={(event) => event.stopPropagation()}
+        />
+      )}
       <button
         type="button"
         className="absolute right-3 rounded-full border border-white/20 p-2 text-white md:right-6"

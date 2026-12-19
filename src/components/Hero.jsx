@@ -1,35 +1,50 @@
-import { useCallback, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, MessageCircle } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { site, whatsappLink } from '../data/site'
-import DroneFlight from './DroneFlight'
+import WhatsAppIcon from './WhatsAppIcon'
 
 const kicker = `${site.location} · Photography · Film · Albums`
 
 export default function Hero() {
-  const kickerRef = useRef(null)
-  const [delivered, setDelivered] = useState(false)
-  const handleDelivered = useCallback(() => setDelivered(true), [])
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncPlayback = () => {
+      if (motionQuery.matches) {
+        video.pause()
+        return
+      }
+      video.play().catch(() => {})
+    }
+
+    syncPlayback()
+    motionQuery.addEventListener('change', syncPlayback)
+    return () => motionQuery.removeEventListener('change', syncPlayback)
+  }, [])
 
   return (
-    <section id="top" className="relative min-h-screen overflow-hidden">
-      <img
-        src="/media/hero/night-temple.webp"
-        alt="Couple at a temple under a night sky"
-        className="absolute inset-0 h-full w-full object-cover object-[center_42%]"
-        fetchPriority="high"
+    <section id="top" className="relative min-h-screen overflow-hidden bg-black">
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        src="/media/hero/hero-bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/20" />
       <div className="absolute inset-0" style={{ background: 'var(--hero-overlay)' }} />
-      <DroneFlight text={kicker} anchorRef={kickerRef} onDelivered={handleDelivered} />
 
       <div className="relative z-20 mx-auto flex min-h-screen max-w-6xl flex-col justify-end px-5 pb-24 pt-28 md:justify-center md:px-8 md:pb-16">
-        <p
-          ref={kickerRef}
-          className={`mb-4 text-xs uppercase tracking-[0.35em] text-[var(--gold)] transition-opacity duration-300 ${
-            delivered ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
+        <p className="mb-4 text-xs uppercase tracking-[0.35em] text-[var(--gold)]">
           {kicker}
         </p>
         <motion.h1
@@ -62,7 +77,7 @@ export default function Hero() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-5 py-3 text-sm font-medium text-[#16110c]"
           >
-            <MessageCircle size={16} />
+            <WhatsAppIcon size={16} />
             Book on WhatsApp
           </a>
           <a

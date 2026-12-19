@@ -1,5 +1,6 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { site, whatsappLink } from '../data/site'
+import WhatsAppIcon from './WhatsAppIcon'
 
 export default function Contact() {
   return (
@@ -40,7 +41,7 @@ export default function Contact() {
               rel="noreferrer"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-5 py-3 text-sm font-medium text-[#16110c]"
             >
-              <MessageCircle size={16} />
+              <WhatsAppIcon size={16} />
               Message on WhatsApp
             </a>
           </div>

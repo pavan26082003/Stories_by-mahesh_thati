@@ -1,27 +1,23 @@
-import { site, whatsappLink } from '../data/site'
+import { site } from '../data/site'
 import { useTheme } from '../context/theme-context'
+import ConnectWithMe from './ConnectWithMe'
 
 export default function Footer() {
   const { theme } = useTheme()
   const logo = theme === 'dark' ? '/media/brand/logo-on-dark.png' : '/media/brand/logo-on-light.png'
 
   return (
-    <footer className="border-t border-[var(--line)] px-5 py-10 md:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-        <img src={logo} alt={site.brand} className="h-9 w-auto" />
-        <div className="flex flex-wrap gap-5 text-sm text-[var(--muted)]">
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:text-[var(--fg)]">
-            WhatsApp
-          </a>
-          <a href={`mailto:${site.email}`} className="hover:text-[var(--fg)]">
-            Email
-          </a>
-          <a href="#work" className="hover:text-[var(--fg)]">
-            Work
-          </a>
+    <footer className="border-t border-[var(--line)] px-5 py-12 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_auto] md:items-start">
+        <div>
+          <img src={logo} alt={site.brand} className="h-9 w-auto" />
+          <p className="mt-4 max-w-sm text-sm leading-6 text-[var(--muted)]">
+            Photography, film, and album design from Hyderabad.
+          </p>
         </div>
-        <p className="text-sm text-[var(--muted)]">© 2026 {site.brand}</p>
+        <ConnectWithMe />
       </div>
+      <p className="mx-auto mt-10 max-w-6xl text-sm text-[var(--muted)]">© 2026 {site.brand}</p>
     </footer>
   )
 }

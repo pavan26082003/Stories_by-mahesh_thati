@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Images } from 'lucide-react'
-import { filters, gallery } from '../data/site'
+import { gallery } from 'virtual:gallery'
+import { filters } from '../data/site'
+import GalleryMedia from './GalleryMedia'
 import GalleryPopup from './GalleryPopup'
 import Lightbox from './Lightbox'
 
@@ -104,27 +106,28 @@ export default function Work() {
     <section id="work" className="bg-[var(--bg-elev)] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">Selected work</p>
-        <div className="mt-3 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-display max-w-xl text-4xl md:text-5xl">Frames from real celebrations.</h2>
-          <div className="flex flex-wrap gap-2">
-            {filters.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectFilter(item.id)}
-                className={`rounded-full px-4 py-2 text-sm transition ${
-                  filter === item.id
-                    ? 'bg-[var(--gold)] text-[#16110c]'
-                    : 'border border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+        <h2 className="font-display mt-3 max-w-xl text-4xl md:text-5xl">Frames from real celebrations.</h2>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {filters.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => selectFilter(item.id)}
+              className={`rounded-full px-4 py-2 text-sm transition ${
+                filter === item.id
+                  ? 'bg-[var(--gold)] text-[#16110c]'
+                  : 'border border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {previewItems.length === 0 ? (
+          <p className="mt-10 text-sm text-[var(--muted)]">Frames for this category will appear here.</p>
+        ) : (
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {previewItems.map((item, index) => (
             <motion.button
               key={item.src}
@@ -134,13 +137,10 @@ export default function Work() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: (index % 6) * 0.04 }}
               onClick={() => openPreviewImage(index)}
-              className="mb-4 block w-full overflow-hidden rounded-2xl"
+              className="block w-full overflow-hidden rounded-2xl"
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
+              <GalleryMedia
+                item={item}
                 className={`w-full object-cover transition duration-700 hover:scale-[1.03] ${
                   item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
                 }`}
@@ -148,6 +148,7 @@ export default function Work() {
             </motion.button>
           ))}
         </div>
+        )}
 
         <div className="mt-8 flex flex-col items-center gap-3">
           <p className="text-sm text-[var(--muted)]">

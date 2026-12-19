@@ -54,6 +54,21 @@ body {
   font-family: var(--font-display);
 }
 
+.service-photo,
+.service-photo-shade {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.group:hover .service-photo,
+.group:focus-visible .service-photo,
+.group.is-revealed .service-photo,
+.group:hover .service-photo-shade,
+.group:focus-visible .service-photo-shade,
+.group.is-revealed .service-photo-shade {
+  opacity: 1;
+}
+
 .owner-color {
   opacity: 0;
   transition: opacity 800ms ease-in-out;
@@ -70,72 +85,14 @@ body {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-@keyframes dji-prop {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes rope-sway {
-  0%,
-  100% {
-    transform: rotate(-3.5deg);
-  }
-  50% {
-    transform: rotate(3.5deg);
-  }
-}
-
-.dji-prop {
-  transform-box: fill-box;
-  animation: dji-prop 0.12s linear infinite;
-}
-
-.dji-prop-rev {
-  animation-direction: reverse;
-}
-
-.dji-drone {
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
-}
-
-.rope-rig {
-  transform-origin: top center;
-  animation: rope-sway 1.8s ease-in-out infinite;
-}
-
-.rope-hook {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #d4b483;
-  box-shadow: 0 0 0 2px rgba(212, 180, 131, 0.25);
-}
-
-.rope-line {
-  display: block;
-  width: 1.5px;
-  background: linear-gradient(#f0d7a6, #c4a46a);
-  box-shadow: 0 0 8px rgba(212, 180, 131, 0.35);
-}
-
-.rope-banner {
-  max-width: 100%;
-  padding-top: 6px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .dji-prop,
-  .rope-rig {
-    animation: none;
-  }
-
-  .owner-color {
+  .owner-color,
+  .service-photo,
+  .service-photo-shade {
     transition: none;
   }
 }
