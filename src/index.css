@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #f4efe6;
+  --bg-elev: #fffaf3;
+  --fg: #1b1612;
+  --muted: #6d645b;
+  --line: rgba(27, 22, 18, 0.12);
+  --gold: #9a7040;
+  --gold-soft: rgba(154, 112, 64, 0.16);
+  --hero-overlay: linear-gradient(180deg, rgba(12, 10, 8, 0.28) 0%, rgba(12, 10, 8, 0.55) 48%, rgba(12, 10, 8, 0.82) 100%);
+}
+
+.dark {
+  --bg: #0b0a09;
+  --bg-elev: #141210;
+  --fg: #f4eee6;
+  --muted: #b5aa9c;
+  --line: rgba(244, 238, 230, 0.12);
+  --gold: #d4b483;
+  --gold-soft: rgba(212, 180, 131, 0.14);
+  --hero-overlay: linear-gradient(180deg, rgba(8, 7, 6, 0.35) 0%, rgba(8, 7, 6, 0.5) 42%, rgba(8, 7, 6, 0.88) 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--gold);
+  color: #120e0a;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.owner-color {
+  opacity: 0;
+  transition: opacity 800ms ease-in-out;
+}
+
+.owner-portrait:hover .owner-color,
+.owner-portrait:focus-visible .owner-color,
+.owner-color.is-visible {
+  opacity: 1;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+@keyframes dji-prop {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rope-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.dji-prop {
+  transform-box: fill-box;
+  animation: dji-prop 0.12s linear infinite;
+}
+
+.dji-prop-rev {
+  animation-direction: reverse;
+}
+
+.dji-drone {
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+}
+
+.rope-rig {
+  transform-origin: top center;
+  animation: rope-sway 1.8s ease-in-out infinite;
+}
+
+.rope-hook {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d4b483;
+  box-shadow: 0 0 0 2px rgba(212, 180, 131, 0.25);
+}
+
+.rope-line {
+  display: block;
+  width: 1.5px;
+  background: linear-gradient(#f0d7a6, #c4a46a);
+  box-shadow: 0 0 8px rgba(212, 180, 131, 0.35);
+}
+
+.rope-banner {
+  max-width: 100%;
+  padding-top: 6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dji-prop,
+  .rope-rig {
+    animation: none;
+  }
+
+  .owner-color {
+    transition: none;
+  }
+}
